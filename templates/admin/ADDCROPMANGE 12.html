@@ -1,0 +1,38 @@
+{% extends 'admin/home_index.html' %}
+{% block body %}
+<form action="/myapp/add_cropmngmnt_post/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+<table class="table table-bordered">
+  <tr>
+    <td>ITEM</td>
+    <td>
+      <input type="text" name="textfield" class="form-control" id="textfield" required/></td>
+  </tr>
+  <tr>
+    <td>AVAILABILITY</td>
+    <td>
+      <input type="text" name="textfield2" class="form-control" id="textfield2" required/></td>
+  </tr>
+  <tr>
+    <td>PRICE</td>
+    <td>
+      <input type="text" name="textfield3" class="form-control" id="textfield3"required /></td>
+  </tr>
+  <tr>
+    <td>QUANTITY</td>
+    <td>
+      <input type="text" name="textfield4" class="form-control" id="textfield4"required /></td>
+  </tr>
+  <tr>
+    <td>PHOTO</td>
+    <td>
+      <input type="file" name="fileField" id="fileField" required/></td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+      <input type="submit" name="button" class="btn btn-success" id="button" value="ADD" />
+    </div></td>
+    </tr>
+</table>
+</form>
+{% endblock %}

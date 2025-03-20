@@ -1,0 +1,42 @@
+{% extends 'admin/home_index.html' %}
+{% block body %}
+<body>
+<form action="/myapp/add_editcropmng_post/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+<table class="table table-bordered">
+  <tr>
+    <td>ITEM</td>
+    <td>
+      <input type="text" value="{{ data.item }}" name="textfield" id="textfield" class="form-control" /></td>
+      <input type="hidden" value="{{ data.id }}" name="id">
+  </tr>
+  <tr>
+    <td>AVAILABILITY</td>
+    <td>
+      <input type="text" value="{{ data.availability }}" name="textfield2" id="textfield2" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td>PRICE</td>
+    <td>
+      <input type="text" value="{{ data.price }}" name="textfield3" id="textfield3" class="form-control"/></td>
+  </tr>
+  <tr>
+    <td>QUANTITY</td>
+    <td>
+      <input type="text" value="{{ data.quantity }}" name="textfield4" id="textfield4" class="form-control"/></td>
+  </tr>
+  <tr>
+    <td>PHOTO</td>
+    <td>
+        <img src="{{ data.photo }}" height="100px"  width="100px">
+      <input type="file" name="fileField" id="fileField" class="form-control"/></td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+      <input type="submit" name="button" id="button" value="UPDATE" class="btn btn-success"/>
+    </div></td>
+    </tr>
+</table>
+</form>
+</body>
+{% endblock %}

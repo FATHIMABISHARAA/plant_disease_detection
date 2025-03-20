@@ -1,0 +1,40 @@
+{% extends 'admin/home_index.html' %}
+{% block body %}
+<body>
+<p>&nbsp;</p>
+<form action="/myapp/add_updatenewgvrnmtpolicy_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+    {% csrf_token %}
+
+<table class="table table-bordered">
+  <tr>
+    <td>POLICY NAME</td>
+    <td>
+      <input type="text" value="{{ data.policy_name }}" name="textfield" id="textfield" class="form-control" required /></td>
+  </tr>
+  <tr>
+    <td>YEAR OF PERIODS</td>
+    <td>
+      <input type="text" value="{{ data.year_of_period }}" name="textfield2" id="textfield2" class="form-control" required /></td>
+  </tr>
+  <tr>
+    <td>DESCRIPTION</td>
+    <td>
+      <input type="text"  value="{{ data.description }}"id="textfield" name="textarea" class="form-control" required/></td>
+      <input type="hidden" value="{{ data.id }}" name="id">
+  </tr>
+  <tr>
+    <td>FILE UPLOAD</td>
+    <td><label for="fileField"></label>
+      <input type="file" name="fileField" id="fileField" class="form-control" {{ data.upload_file }}/></td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+      <input type="submit" name="button" id="button" value="UPDATE" class="btn btn-success"/>
+    </div></td>
+    </tr>
+</table>
+
+</form>
+<p>&nbsp;</p>
+</body>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'admin/home_index.html' %}
+{% block body %}
+
+<body>
+<form action="/myapp/add_updatecntctbook_post/" method="post">
+    {% csrf_token %}
+<table class="table table-bordered">
+  <tr>
+    <td>NAME</td>
+    <td><select name="textfield" class="form-control" required>
+        {% for i in data2 %}
+            <option value="{{ i.id }}" {% if i.id == data.AGRICULTURAL_ID.id %}selected{% endif %}>{{ i.name }}</option>
+        {% endfor %}
+    </select> </td>
+  </tr>
+  <tr>
+    <td>CONTACT NO</td>
+    <td>
+      <input type="text" value="{{ data.contact_no}}" name="textfield2" id="textfield2" class="form-control" required/></td>
+      <input type="hidden" value="{{ data.id }}" name="id">
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+      <input type="submit" name="button" id="button" value="UPDATE" class="btn btn-success"/>
+    </div></td>
+    </tr>
+</table>
+</form>
+</body>
+{% endblock %}

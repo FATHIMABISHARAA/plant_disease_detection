@@ -1,0 +1,38 @@
+{% extends 'officer/officer_index.html' %}
+{% block body %}
+<form action="/myapp/agri_updatestockfertilizers_post/" method="post">
+    {% csrf_token %}
+<table class="pull-left">
+  <tr>
+    <td>
+      <input type="text" name="textfield" class="form-control" id="textfield" /></td>
+    <td><input type="submit" name="button" class="btn btn-success" id="button" value="SEARCH" /></td>
+  </tr>
+</table>
+<table class="table table-bordered">
+  <tr>
+    <td>SI NO</td>
+    <td>NAME</td>
+    <td>TYPE</td>
+    <td>AVAILABILITY</td>
+    <td>PRICE</td>
+    <td>CROP</td>
+    <td>DETAILS</td>
+
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{i.name }}</td>
+    <td>{{i.type }}</td>
+    <td>{{i.availability }}</td>
+    <td>{{i.price }}</td>
+    <td>{{i.CROP.item }}</td>
+    <td>{{i.usage_details }}</td>
+{#<td><a href="/myapp/agri_updatestockfertilizers/{{ i.id }}">updatestockfertilizers</a> </td>#}
+  </tr>
+    {% endfor %}
+</table>
+</form>
+{% endblock %}
+

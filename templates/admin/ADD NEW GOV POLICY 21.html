@@ -1,0 +1,36 @@
+{% extends 'admin/home_index.html' %}
+{% block body %}
+<form action="/myapp/add_newgovrnmntpolicy_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+    {% csrf_token %}
+
+<table class="table table-bordered">
+  <tr>
+    <td>POLICY NAME</td>
+    <td>
+      <input type="text" name="textfield" id="textfield" required class="form-control"/></td>
+  </tr>
+  <tr>
+    <td>YEAR OF PERIODS</td>
+    <td>
+      <input type="text" name="textfield2" class="form-control" id="textfield2" required /></td>
+  </tr>
+  <tr>
+    <td>DESCRIPTION</td>
+    <td>
+      <textarea name="textarea" id="textarea" cols="45" rows="5" class="form-control" required></textarea></td>
+  </tr>
+  <tr>
+    <td>FILE UPLOAD</td>
+    <td>
+      <input type="file" name="fileField" id="fileField" required /></td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+      <input type="submit" name="button" class="btn btn-success" id="button" value="ADD" />
+    </div></td>
+    </tr>
+</table>
+
+</form>
+{% endblock %}
+

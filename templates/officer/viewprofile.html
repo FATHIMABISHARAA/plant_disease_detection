@@ -1,0 +1,51 @@
+{% extends 'officer/officer_index.html' %}
+{% block body %}
+<table class="table table-bordered">
+    <tr>
+        <td colspan="2">
+            <img src="{{ data.photo }}" width="200px" height="200px"/>
+        </td>
+    </tr>
+    <tr>
+        <td>Name</td>
+        <td>{{ data.name }}</td>
+    </tr>
+    <tr>
+        <td>Place</td>
+        <td>{{ data.place }}</td>
+    </tr>
+    <tr>
+        <td>Post</td>
+        <td>{{ data.post }}</td>
+    </tr>
+    <tr>
+        <td>Pin</td>
+        <td>{{ data.pin }}</td>
+    </tr>
+    <tr>
+        <td>District</td>
+        <td>{{ data.district }}</td>
+    </tr>
+    <tr>
+        <td>Gender</td>
+        <td>{{ data.gender }}</td>
+    </tr>
+    <tr>
+        <td>Date_of_birth</td>
+        <td>{{ data.date_of_birth }}</td>
+    </tr>
+    <tr>
+        <td>Phone</td>
+        <td>{{ data.phone }}</td>
+    </tr>
+
+    <tr>
+        <td>Email</td>
+        <td>{{ data.email }}</td>
+    </tr>
+    <tr>
+        <td>Age</td>
+        <td>{{ data.age }}</td>
+    </tr>
+</table>
+{% endblock %}

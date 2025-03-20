@@ -1,0 +1,72 @@
+{% extends 'admin/home_index.html' %}
+{% block body %}
+
+<body>
+<form action="/myapp/add_updatetechwing_post/" method="post">
+    {% csrf_token %}
+<table class="table table-bordered">
+  <tr>
+    <td>NAME</td>
+    <td>
+      <input type="text" value="{{ data.name }}" name="textfield" id="textfield" class="form-control" required /></td>
+      <input type="hidden" value="{{ data.LOGIN.id }}" name="id">
+  </tr>
+  <tr>
+    <td>PLACE</td>
+    <td>
+      <input type="text" value="{{ data.place }}" name="textfield2" id="textfield2" class="form-control" required /></td>
+  </tr>
+  <tr>
+    <td>POST</td>
+    <td>
+      <input type="text" value="{{ data.post }}" name="textfield3" id="textfield3" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>PIN</td>
+    <td>
+      <input type="text" value="{{ data.pin }}" name="textfield4" id="textfield4" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>DISTRICT</td>
+    <td>
+      <input type="text" value="{{ data.district }}" name="textfield5" id="textfield5" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>QUALIFICATION</td>
+    <td>
+      <input type="text" value="{{ data.qualification }}" name="textfield6" id="textfield6" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>DOB</td>
+    <td>
+      <input type="date" value="{{ data.date_of_birth|date:"Y-m-d" }}" name="textfield7" id="textfield7" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>GENDER</td>
+    <td>
+      <input type="text" value="{{ data.gender }}" name="textfield8" id="textfield8" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>AGE</td>
+    <td>
+      <input type="text" value="{{ data.age }}" name="textfield9" id="textfield9" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>EMAIL</td>
+    <td>
+      <input type="text" value="{{ data.email }}" name="textfield10" id="textfield10" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>PHONE</td>
+    <td>
+      <input type="text" value="{{ data.phone }}" name="textfield11" id="textfield11" class="form-control" required /></td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+      <input type="submit" name="button" id="button" value="update" class="btn btn-success"/>
+    </div></td>
+    </tr>
+</table>
+</form>
+</body>
+{% endblock %}
